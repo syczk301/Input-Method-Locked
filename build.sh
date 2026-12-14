@@ -31,14 +31,28 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleDisplayName</key><string>输入与滚动</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.6.0</string>
-<key>CFBundleVersion</key><string>16</string>
+<key>CFBundleShortVersionString</key><string>0.7.1</string>
+<key>CFBundleVersion</key><string>19</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
 python3 tools/sparkle/bootstrap.py "$APP"
+# Preserve upstream signatures for each CPU.
+DESKFLOW_APP="${DESKFLOW_APP:-/Applications/Deskflow.app}"
+mkdir -p "$APP/Contents/Helpers"
+for ARCH in $ARCHS; do
+  RUNTIME="$DESKFLOW_APP"
+  NAME=Deskflow
+  if [[ "$ARCH" == x86_64 ]]; then
+    RUNTIME="${DESKFLOW_INTEL_APP:-/Applications/DeskflowIntel.app}"
+    NAME=DeskflowIntel
+  fi
+  codesign --verify --deep --strict "$RUNTIME"
+  xcrun lipo -verify_arch "$ARCH" "$RUNTIME/Contents/MacOS/deskflow-core"
+  ditto "$RUNTIME" "$APP/Contents/Helpers/$NAME.app"
+done
 codesign --force --sign - "$APP"
 codesign --verify --strict "$APP"
 echo "Built: $PWD/$APP"

@@ -16,6 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var item: NSStatusItem!
     private let menu = NSMenu()
     private let controller: LockController
+    private let sharing = KeyboardSharing()
     private let scrolling: ScrollSettings
 
     init(controller: LockController, scrolling: ScrollSettings) {
@@ -38,7 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         controller.onChange = { [weak self] in self?.refreshIcon() }
         scrolling.onStatusChange = { [weak self] in self?.refreshIcon() }
         controller.start()
-        if !CommandLine.arguments.contains("--smoke-test") { scrolling.start() }
+        if !CommandLine.arguments.contains("--smoke-test") { scrolling.start(); sharing.resumeIfRequested() }
         refreshIcon()
         if CommandLine.arguments.contains("--smoke-test") {
             rebuildMenu()
@@ -50,6 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        sharing.stop()
         scrolling.stop()
         controller.stop()
     }
@@ -140,6 +142,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(Branding.sectionHeader("鼠标与触控板", detail: scrolling.menuSummary,
                                            symbol: "computermouse", tint: .systemTeal))
         scrolling.addItems(to: menu)
+        menu.addItem(.separator())
+        sharing.addItems(to: menu)
         menu.addItem(.separator())
         let settings = NSMenu(title: "设置")
         let settingsItem = add("设置")

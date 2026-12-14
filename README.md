@@ -1,91 +1,37 @@
-# Input Method Locked
+# 输入与滚动 · Input & Scroll
 
-<img src="Resources/AppIcon-preview.png" width="96" alt="Input Method Locked icon">
+<img src="Resources/AppIcon-preview.png" width="96" alt="输入与滚动">
 
-轻量的 macOS 菜单栏输入法工具：固定全局输入法，也能为不同 App 指定独立输入法。
+[下载 Mac 安装包](https://github.com/syczk301/Input-Method-Locked/releases/download/sparkle/InputMethodLocked-0.7.1.dmg) · [Windows x64 配套包](https://github.com/syczk301/Input-Method-Locked/releases/download/v0.7.1/Windows-x64.zip) · [所有版本](https://github.com/syczk301/Input-Method-Locked/releases)
 
-**[下载 DMG · v0.4.1](https://github.com/syczk301/Input-Method-Locked/releases/download/v0.4.1/Input-Method-Locked-0.4.1-universal.dmg)** · [全部版本](https://github.com/syczk301/Input-Method-Locked/releases)
-
-## 功能
-
-- 全局锁定输入法，切换 App 后自动恢复。
-- 每个 App 可选择跟随全局、不锁定，或使用独立输入法。
-- 支持多选 App 批量添加规则，自动保存本地设置。
-- 原生菜单栏界面，主菜单只有六个操作项。
-- 支持开机自动启动，状态与 macOS 登录项同步。
-- 使用系统输入源 API，不读取输入文字，不联网。
-
-例如：全局使用微信输入法，Terminal 使用 ABC，聊天 App 使用豆包输入法。
-
-## 下载与安装
-
-要求 **macOS 13 或更新版本**。DMG 为 Universal，包含 Apple silicon 和 Intel 二进制。
-
-1. [下载 DMG](https://github.com/syczk301/Input-Method-Locked/releases/download/v0.4.1/Input-Method-Locked-0.4.1-universal.dmg)。
-2. 打开 DMG，将 **Input Method Locked.app** 拖入 **Applications**。
-3. 从 Applications 打开应用，在屏幕顶部找到键盘图标。
-
-安装包采用本地 ad-hoc 签名，未经 Apple 公证。首次打开时，macOS 可能要求在“系统设置 → 隐私与安全性”中允许打开。
+在 Mac 菜单栏为每个 App 指定输入法，分别调整鼠标和触控板方向，或用一套键鼠控制同一局域网里的 Windows 电脑。
 
 ## 使用
 
-- **全局输入法**：选择普通 App 使用的输入法。
-- **当前 App**：为当前 App 选择跟随全局、不锁定或独立输入法。
-- **应用规则**：管理已有规则，或通过“添加 App…”批量添加。
-- **全局锁定**：开启或暂停全部规则。
-- **设置**：开机自动启动、键盘设置和软件介绍。
+1. 把「输入与滚动」拖入应用程序。可在设置中开启登录启动或检查更新。
+2. 「输入法锁定」支持全局输入法和应用规则，包括跟随全局、不锁定、使用指定输入法。
+3. 「鼠标与触控板」可选择自然、传统或跟随系统，鼠标平滑滚动可独立开关。
+4. 「跨设备控制」默认关闭。启动后会通过局域网传输键鼠事件。剪贴板仅在启用后共享。请只与自己核对过指纹的设备配对。
 
-在独立规则的 App 中修改全局输入法，不会覆盖该 App 的选择。离开该 App 后恢复全局输入法。
+「输入与滚动」0.7.1（构建 19）
+
+- 新增「跨设备控制」。Mac 的鼠标移过屏幕边缘即可控制 Windows，键盘跟随指针。按 Control + Option + Esc 返回 Mac。
+- 内置 Deskflow 1.27.0，已配对时由菜单栏应用直接管理后台核心。可调整 Windows 屏幕位置、选择 Mac 局域网地址，并按需开启剪贴板共享。
+- Windows 指针速度默认 2 倍，提供 1～4 倍八个档位。切换速度时会短暂重连，Mac 指针和滚轮速度不受影响。
+- 保留输入法规则、鼠标与触控板独立方向、平滑滚动和登录启动设置。
+
+**安装**　Mac 下载 InputMethodLocked-0.7.1.dmg，已有 0.6.0 可在菜单中检查更新。系统要求 macOS 13+，Apple 芯片 Mac 的跨设备控制需要 macOS 14+。Intel 版本已核验架构，未在 Intel 真机试用。应用为 ad-hoc 签名，未经 Apple 公证。更新后若滚轮或共享不可用，请在隐私与安全中重新授权新版和内置 deskflow-core。
+
+**Windows**　首次使用可下载 Windows-x64.zip，解压后阅读使用说明。已有 Deskflow 的用户保留原配置即可。客户端名称设为 Windows，服务器填 Mac 菜单中的地址，端口 24800。两端核对证书指纹后再信任。剪贴板共享默认关闭。
+
+[Deskflow 1.27.0 上游项目和许可](https://github.com/deskflow/deskflow/tree/v1.27.0) · 对应源码随本次版本提供。自动更新 ZIP 和 appcast.xml 使用 Sparkle Ed25519 签名。
 
 ## 从源码构建
 
-安装 Xcode Command Line Tools 后，在项目目录执行：
+需要 Xcode 命令行工具。下载上游两种架构的 Deskflow 1.27.0，分别将应用路径传给 DESKFLOW_APP（arm64）和 DESKFLOW_INTEL_APP（x86_64），运行 bash build.sh。仅构建本机架构可设置 IML_ARCHS=arm64 或 IML_ARCHS=x86_64。打包使用 bash Scripts/package-dmg.sh --skip-build。更新签名流程见 [Sparkle 说明](tools/sparkle/README.md)。
 
-```sh
-bash build.sh
-open 'build/Input Method Locked.app'
-```
+运行 bash Scripts/test.sh、bash Scripts/test-scroll.sh 和 swiftc Sources/SharingProfile.swift Tests/SharingTests.swift -o build/sharing-tests，随后执行 build/sharing-tests。
 
-默认构建 Universal 应用。编译缓存放在系统临时目录，构建产物放在 `build/`。
+## 许可
 
-制作并核验 DMG：
-
-```sh
-bash Scripts/package-dmg.sh
-```
-
-输出为 `build/Input-Method-Locked-0.4.1-universal.dmg`，校验值见 `build/SHA256SUMS.txt`。
-
-## 测试
-
-```sh
-bash Scripts/test.sh
-```
-
-自动化测试使用模拟 App 和输入源，覆盖全局规则、独立输入法、旧例外兼容、偏好回读和定时器生命周期。
-
-只读查看本机输入源：
-
-```sh
-'build/Input Method Locked.app/Contents/MacOS/InputMethodLocked' --diagnose
-```
-
-实际输入源恢复检查（先退出正在运行的应用和其他输入法锁定工具）：
-
-```sh
-'build/Input Method Locked.app/Contents/MacOS/InputMethodLocked' --self-test
-```
-
-该检查短暂切换输入源，结束时恢复起始输入法。系统保护的输入框及第三方输入法的实际文字输入行为需要在对应 App 中验证。
-
-实机验证环境为 Apple silicon / macOS 26；Intel 二进制为交叉编译。
-
-## English
-
-Input Method Locked is a native macOS menu-bar utility that keeps a chosen input source active. Set a global source, assign a different source to each app, or let selected apps switch freely. Rules are stored locally, and launch at login uses macOS Login Items.
-
-[Download the Universal DMG](https://github.com/syczk301/Input-Method-Locked/releases/download/v0.4.1/Input-Method-Locked-0.4.1-universal.dmg), open it, and drag the app to Applications. Requires macOS 13+. The build is ad-hoc signed and not notarized; macOS may require approval in Privacy & Security on first launch. Intel support is cross-compiled; hardware validation was performed on Apple silicon.
-
-## 许可证
-
-本项目采用 [MIT 许可证](LICENSE)。Copyright © 2026 syczk301.
+本仓库自有代码采用 [MIT](LICENSE)。单独运行的 Deskflow 使用其自带的 GPL-2.0-only 和 OpenSSL 例外，Sparkle 许可在应用资源目录中。

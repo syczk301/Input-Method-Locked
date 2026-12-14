@@ -1,7 +1,7 @@
 # Sparkle 更新发布
 
 - Sparkle 2.10.1，固定官方下载 SHA-256；`vendor/` 不提交。
-- 应用：InputMethodLocked；版本：0.6.0；原 Bundle ID 保持不变。
+- 应用：InputMethodLocked；版本：0.7.1；原 Bundle ID 保持不变。
 - 更新源：https://github.com/syczk301/Input-Method-Locked/releases/download/sparkle/appcast.xml
 - 签名钥匙串账户：`syczk301.InputMethodLocked`。私钥只保存在登录钥匙串，切勿提交或上传。
 - 应用要求更新 ZIP 和 appcast 均通过 Ed25519 签名验证。

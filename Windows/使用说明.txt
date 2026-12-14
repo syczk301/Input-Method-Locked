@@ -1,0 +1,10 @@
+Mac 主控 · Windows 接收键鼠
+
+1. Mac 已内置 Deskflow 1.27.0。从「输入与滚动」的「跨设备控制」选择 Windows 的位置和 Mac 地址，点「启动键鼠共享」。按系统提示授权 Deskflow 及其核心程序。如果出现防火墙询问，允许 Deskflow 接收入站连接。
+2. Windows 10/11 x64 首次安装时解压整个文件夹，双击 Connect.cmd，输入 Mac 菜单中与 Windows 同网段的 IPv4 地址。脚本创建当前用户配置，校验 MSI 后打开安装向导。安装完从开始菜单打开 Deskflow。
+3. 如果已有 Deskflow 或不用脚本，请直接打开 Deskflow，在客户端模式将本机名称设为 Windows，服务器填 Mac 地址，端口 24800，保持 TLS 和证书指纹检查开启。Windows ARM64 请从下方官方页面下载对应的 ARM64 MSI 并手动配置。
+4. 逐一核对弹窗里的指纹与另一台电脑显示的本机证书指纹。只信任匹配的设备。两端保持 Deskflow 运行，移动到设定边缘切换，反向移回或按 Control + Option + Esc 返回 Mac。
+5. 若无法连接，确认两台机器可互访、未使用隔离访客网络、服务端正在监听所选地址。Mac 地址变化后，在 Windows 的客户端窗口里更新服务器地址。只需共享键鼠时保持剪贴板关闭。
+6. 首次配对完成后，可结束并重新启动共享，由 Mac 菜单直接管理后台核心。只在两端的 Deskflow 都运行时才会自动重连。
+
+官方版本与源码 https://github.com/deskflow/deskflow/releases/tag/v1.27.0

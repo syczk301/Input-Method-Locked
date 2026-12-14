@@ -15,21 +15,16 @@ ln -s /Applications "$STAGE/Applications"
 cat > "$STAGE/Read Me.txt" <<'TEXT'
 输入与滚动 · Input & Scroll
 
-1. Drag 输入与滚动.app to Applications.
-2. Open the app from Applications. It appears in the menu bar.
-3. Choose a global input method, or set an input method for each app.
-4. In Scroll Direction, configure mouse and trackpad direction and mouse smoothing.
-5. Enable launch at login from the Settings submenu if desired.
+将「输入与滚动」拖入应用程序，从菜单栏配置输入法、鼠标与触控板。
+跨设备控制默认关闭。Windows 端使用 Deskflow 1.27.0，客户端名称设为 Windows。
+首次配对请核对两端证书指纹。Control + Option + Esc 返回 Mac。
+macOS 13+。Apple 芯片 Mac 使用键鼠共享需要 macOS 14+。
+本版为临时签名，未经 Apple 公证。更新后可能需重新授权辅助功能。
 
-macOS 13+. Universal: Apple silicon and Intel.
-This build is ad-hoc signed and not notarized by Apple. On first launch,
-macOS may require you to allow it in System Settings > Privacy & Security.
-
-将应用拖入 Applications 后打开，在菜单栏中选择全局输入法，
-或为不同 App 设置独立输入法。“滚动方向”子菜单可设置方向和平滑滚动。
-开机自动启动位于“设置”子菜单。
-
-https://github.com/syczk301/Input-Method-Locked
+Drag the app to Applications. On Apple silicon, sharing requires macOS 14+.
+Deskflow 1.27.0 is bundled as a separate executable. License and source:
+https://github.com/deskflow/deskflow/tree/v1.27.0
+https://github.com/syczk301/Input-Method-Locked/releases/tag/v0.7.1
 TEXT
 hdiutil create -volname "输入与滚动" -srcfolder "$STAGE" -format UDZO \
   -imagekey zlib-level=9 -fs HFS+ -ov "$DMG"
